@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus AI | Intelligent Chat & Vision</title>
+    <meta name="description" content="A state-of-the-art AI chatbot featuring text generation and text-to-image capabilities.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob shape-1"></div>
+        <div class="blob shape-2"></div>
+        <div class="blob shape-3"></div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal glass-panel">
+            <div class="modal-header">
+                <h2><i class="ph ph-gear"></i> API Configuration</h2>
+                <button class="icon-btn close-modal" id="closeSettingsBtn"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="settings-desc">Provide your Hugging Face Token to enable text and image generation. Keys are stored locally in your browser.</p>
+                <div class="input-group">
+                    <label for="hfToken">Hugging Face Token</label>
+                    <input type="password" id="hfToken" placeholder="hf_..." autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="modelSelect">Text Generation Model</label>
+                    <input type="text" id="modelSelect" value="deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B" placeholder="e.g. meta-llama/Llama-3.2-11B-Vision-Instruct">
+                    <small>Default: deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn primary-btn" id="saveConfigurationBtn">Save Configuration</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Chat Interface -->
+    <main class="app-container">
+        <!-- Text Chat Column -->
+        <div class="chat-wrapper glass-panel">
+            <header class="chat-header">
+                <div class="brand">
+                    <div class="logo">
+                        <i class="ph-fill ph-planet"></i>
+                    </div>
+                    <div>
+                        <h1>Nexus AI</h1>
+                        <span class="status"><span class="status-dot"></span> Online</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn tooltip-container" id="openSettingsBtn" aria-label="Settings">
+                        <i class="ph ph-gear"></i>
+                        <span class="tooltip">API Settings</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="chat-body" id="chatArea">
+                <div class="welcome-message">
+                    <div class="welcome-icon"><i class="ph-fill ph-magic-wand"></i></div>
+                    <h2>Welcome to Nexus AI</h2>
+                    <p>Experience intelligent conversations.<br>Please configure your Hugging Face Token to begin.</p>
+                </div>
+                <!-- Chat messages will be dynamically injected here -->
+            </div>
+
+            <footer class="chat-footer">
+                <div class="input-container glass-inset">
+                    <textarea id="userInput" placeholder="Type a message..." rows="1"></textarea>
+                    <div class="input-actions">
+                        <button class="action-btn primary-btn tooltip-container" id="sendMessageBtn">
+                            <i class="ph-fill ph-paper-plane-right"></i>
+                            <span class="tooltip">Send Message</span>
+                        </button>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+        <!-- Image Generation Column -->
+        <div class="chat-wrapper glass-panel" id="visionWrapper">
+            <header class="chat-header">
+                <div class="brand">
+                    <div class="logo" style="background: linear-gradient(135deg, #ff1493, #8a2be2);">
+                        <i class="ph-fill ph-image"></i>
+                    </div>
+                    <div>
+                        <h1>Nexus Vision</h1>
+                        <span class="status"><span class="status-dot"></span> Generator</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="chat-body" id="visionArea">
+                <div class="welcome-message">
+                    <div class="welcome-icon" style="color: #ff1493;"><i class="ph-fill ph-palette"></i></div>
+                    <h2>Creative Studio</h2>
+                    <p>Describe an image you want to create.<br>Your generated files will appear here.</p>
+                </div>
+                <!-- Image generations will be injected here -->
+            </div>
+
+            <footer class="chat-footer">
+                <div class="input-container glass-inset">
+                    <textarea id="imageInput" placeholder="Describe an image..." rows="1"></textarea>
+                    <div class="input-actions">
+                        <button class="action-btn primary-btn tooltip-container" id="generateImageBtn" style="background: #ff1493; box-shadow: 0 0 12px rgba(255, 20, 147, 0.5);">
+                            <i class="ph-fill ph-magic-wand"></i>
+                            <span class="tooltip">Generate Image</span>
+                        </button>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </main>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
